@@ -111,7 +111,7 @@ Vi har infört en generell lokasjons-klass där syftet är att man, i separata o
 #### Sårbarhet
 
 Som beskrivs ovan kan man till en inspeksjon även knyta sårbarheter. Sårbarheter beskrivs i UML på följande sätt:
-https://github.com/buildingsmart-norway/maskinlesbar_V441/blob/master/700_bilder/Wiki/V441-s%C3%A5rbarhet.png
+![](https://github.com/buildingsmart-norway/maskinlesbar_V441/blob/master/700_bilder/Wiki/V441-s%C3%A5rbarhet.png)
 
 Varje sårbarhet beskrivs med:
 * Beskrivelse
@@ -203,52 +203,61 @@ v441:Inspeksjon
 En enkel egenskap definieras med hjälp av owl:DatatypeProperty, t ex:
 
 ```
-v440bd:Aksenummer
+:Beskrivelse
   rdf:type owl:DatatypeProperty ;
-  rdfs:comment "Aksenummereringen skal normalt følge stigende kilometreringsretning på vegen og kan starte med 0 eller 1, men dersom oversiktstegning viser annen retning følges tegningen."@no ;
-  rdfs:domain v440bd:Akse ;
-  rdfs:label "Aksenummer"@no ;
-  rdfs:range xsd:integer ;
+  rdfs:range xsd:string ;
+.
+:Inspeksjonsbeskrivelse
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain :Inspeksjon ;
+  rdfs:subPropertyOf :Beskrivelse ;
 .
 ```
 
-Detta anger att egenskapen `v440:Aksenummer` ska ha ett heltalsvärde som objekt i en trippel eftersom `rdfs:range` hänvisar till `xsd:integer`.
+Detta anger att egenskapen `v441:Inspeksjonsbeskrivelse` ska ha ett textvärde som objekt i en trippel eftersom `rdfs:range` för `v441:Beskrivelse` hänvisar till `xsd:string`.
 
-Enkla egenskaper kan användas direkt från en objektklass eller direkt från en egenskapsklass på samma sätt som beskrivits ovan. Om vi för fallet ovan tittar på definitionen av `v440bd:Akse` så ser den ut så här:
+Enkla egenskaper kan användas direkt från en objektklass på samma sätt som beskrivits ovan. Om vi för fallet ovan tittar på definitionen av `v441:Inspeksjon` så ser den ut så här:
 
 ```
-v440bd:Akse
+:Inspeksjon
   rdf:type owl:Class ;
-  v440:kapitel "7.9.6" ;
-  rdfs:comment """Akser benyttes til å stedfeste beliggenheten av bruas hovedelementer og danner utgangspunktet for registrering av bæresystemets spennvidder. Akser må derfor angis slik at korrekte spennvidder blir registrert. Identifisering av akser skjer ved tildeling av et entydig aksenummer. Aksenummereringen skal normalt følge stigende kilometreringsretning på vegen og kan starte med 0 eller 1, men dersom oversiktstegning viser annen retning følges tegningen."""@no ;
-  rdfs:label "Akse"@no ;
-  rdfs:subClassOf v440bd:KompleksEgenskap ;
+  rdfs:comment """Inspeksjonstypene gjenspeiler grundigheten og frekvensen for inspeksjonene som utføres.
+De rutinemessige inspeksjonene er generell inspeksjon, enkelinspeksjon og hovedinspeksjon, og
+utføres i hele brua sin levetid. Ved ekstraordinær hendelse eller behov for grundigere undersøkelser
+utføres spesialinspeksjon."""@no ;
+  rdfs:label "Inspeksjon"@no ;
+  rdfs:subClassOf :Root ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty v440bd:Aksenummer ;
+      owl:onProperty foaf:maker ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty v440bd:Spennvidde ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty :HarDokumentInspeksjon ;
     ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty :Inspeksjonsbeskrivelse ;
+    ] ;
+  owl:disjointUnionOf (
+      :GenerellInspeksjon_R610
+      :Inspeksjon_V441
+    ) ;
 .
 ```
 
-Eller i protege:
-
-![image-20200310135500031](https://github.com/buildingsmart-norway/maskinlesbar_v440/blob/master/Pictures/image-20200310135500031.png)
-
-Detta betyder alltså att en `v440bd:Akse` ska ha exakt en förekomst av `v440bd:Aksenummer` samt exakt en förekomst av `v440bd:Spennvidde`
+Detta betyder alltså att en `v441:Inspeksjon` ska ha exakt en förekomst av `v441:Inspeksjonsbeskrivelse`.
 
 #### Kodelister som egenskap
 
-Att referera kodelister blir ingen skillnad mot ovan. För varje kodeliste (som är en klass, t ex `v440:Statisk_system`) så finns motsvarande owl:ObjectProperty (i detta fall `v440bd:StatiskSystem`). Eftersom det finns en mängd fördefinierade instanser av statiskt system så kan man referera någon av dessa, t ex:
+Att referera kodelister blir ingen skillnad mot ovan. För varje kodeliste (som är en klass, t ex `v441:Mangel`) så finns motsvarande owl:ObjectProperty (i detta fall `v441:HarSkadetype`). Eftersom det finns en mängd fördefinierade instanser av skadetyper (och exempelvis Mangel) så kan man referera någon av dessa, t ex:
 
 ```
-:GrundegenskaperVanligBru_1
-  rdf:type v440bd:GrundegenskaperVanligBru ;
-  v440bd:StatiskSystem v440:Statisk_system_Kontinuerlig_system ;
+:Skade_1
+  rdf:type v441:Skade ;
+  v441:HarSkadetype v441:Manglende_del ;
 .
 ```
