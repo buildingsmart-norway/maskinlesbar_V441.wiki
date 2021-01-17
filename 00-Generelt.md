@@ -8,8 +8,7 @@ Som en del av gjennomføringen av [openLAB : Interoperate], vil det bli gjennomf
 
 **Interoperate - Oppstartsmøte 20/1-21**<br>
 Følgende oppgaver er forelått for deltakerne:
-* Linke V441-ontologien med V440-ontologien og benytte disse sammen med V440 klassifiserte bru-modeller på IFC-format for å simulere inspeksjon- og skadescenarier. 
-* Vi tilgjengliggjør klassifiserte bru-modeller på IFC-format.
+* Linke V441-ontologien med V440-ontologien og benytte disse sammen med V440 klassifiserte bru-modeller på IFC-format for å simulere inspeksjon- og skadescenarier. En klassifiserte bru-modeller på IFC-format er tilgjengelig på 500_IFC-Modeller katalogen i GitHub. Modellen er i koordinatsystemet NTM11, NN2000
 
 * Legge på metadata fra V441-ontologien på dronebilder og på den måten tilrettelegge for maskinlæring. Dronebilder vil bli tilgjengliggjort.
 * Foreslå endringer i V441-ontologien for bedre å støtte maskinlæring.
