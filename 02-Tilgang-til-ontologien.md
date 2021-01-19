@@ -281,7 +281,7 @@ Naturligtvis kan det finnas fördelar i att mappningsdefinitioner definieras på
 
 Uppenbara use-cases för detta kan t ex vara:
 
-- Mappningar mellan olika standarder, t ex v440 och IFC eller v440 och NVDB
+- Mappningar mellan olika standarder
 - Mappningar mellan standard och egen programvara
-  - T ex om man har egna begrepp för Byggverk etc så kan det vara till hjälp att definiera hur dessa hänger samman med exempelvis v440
+  - T ex om man har egna begrepp för Skade och dess egenskaper etc så kan det vara till hjälp att definiera hur dessa hänger samman med exempelvis v441
 
