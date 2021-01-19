@@ -97,16 +97,16 @@ För C# finns ett antal bibliotek. Ett av dessa är dotNetRDF (https://github.co
 
 ### Hämtning av fil
 
-        private static void GetV440()
+        private static void GetV441()
         {
             try
             {
                 //System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
-                var baseAddress = new Uri("http://rdf.vegdata.no/V440/v440-owl");
+                var baseAddress = new Uri("http://rdf.vegdata.no/bridge/v441/v441-owl");
                 using (HttpClient client = new HttpClient())
                 {
                     client.DefaultRequestHeaders.Add("accept", "text/turtle");
-                    HttpResponseMessage response = client.GetAsync("http://rdf.vegdata.no/V440/v440-owl").Result;
+                    HttpResponseMessage response = client.GetAsync("http://rdf.vegdata.no/bridge/v441/v441-owl").Result;
                     string result = response.Content.ReadAsStringAsync().Result;
                     TurtleParser ttlparser = new TurtleParser();
                     IGraph g = new Graph();
@@ -127,21 +127,21 @@ För C# finns ett antal bibliotek. Ett av dessa är dotNetRDF (https://github.co
 
 ### Anrop av SPARQL endpoint
 
-        private static void TestQuerySVVV440()
+        private static void TestQuerySVVV441()
         {
             try
             {
                 //Define a remote endpoint
-                SparqlRemoteEndpoint endpoint = new SparqlRemoteEndpoint(new Uri("http://rdfspatial.vegdata.no:7200/repositories/V440"));
+                SparqlRemoteEndpoint endpoint = new SparqlRemoteEndpoint(new Uri("http://rdfspatial.vegdata.no:7200/repositories/V441"));
                 //Make a SELECT query against the Endpoint
-                SparqlResultSet results = endpoint.QueryWithResultSet("SELECT ?Class FROM <http://www.ontotext.com/explicit> WHERE {?Class rdfs:subClassOf <http://rdf.vegdata.no/V440/v440-owl#Byggverk>}");
-                Console.WriteLine("Subklasser till Byggverk...");
+                SparqlResultSet results = endpoint.QueryWithResultSet("SELECT ?Class FROM <http://www.ontotext.com/explicit> WHERE {?Class rdfs:subClassOf <http://rdf.vegdata.no/bridge/v441/v441-owl#Inspeksjon_V441>}");
+                Console.WriteLine("Subklasser till Inspeksjon_V441...");
                 foreach (SparqlResult result in results)
                 {
                     Console.WriteLine(result.Value("Class"));
                 }
-                Console.WriteLine("DESCRIBE v440:Vegbru...");
-                IGraph g = endpoint.QueryWithResultGraph("DESCRIBE <http://rdf.vegdata.no/V440/v440-owl#Vegbru>");
+                Console.WriteLine("DESCRIBE v441:Skade...");
+                IGraph g = endpoint.QueryWithResultGraph("DESCRIBE <http://rdf.vegdata.no/bridge/v441/v441-owl#Skade>");
                 foreach (Triple t in g.Triples)
                 {
                     Console.WriteLine(t.ToString());
@@ -178,81 +178,18 @@ Nedan visas även ett exempel på anrop av den SPARQL endpoint som erbjuds av DB
         }
 
 
-#### SPARQL-spørring med dotNetRDF for å hente alle koder for klasser som arver fra Byggverkselement [laget av @espenshi fra EDR Medeso](https://github.com/espenshi)
-```
-using VDS.RDF;
-using VDS.RDF.Query;
-using VDS.RDF.Query.Builder;
-public void GetV440Codes()
-{
-    SparqlRemoteEndpoint endpoint = new SparqlRemoteEndpoint(new Uri("http://rdfspatial.vegdata.no:7200/repositories/V440"));
-
-    var prefixes = new NamespaceMapper(true);
-    prefixes.AddNamespace("rdfs", new Uri("http://www.w3.org/2000/01/rdf-schema#"));
-    prefixes.AddNamespace("owl", new Uri("http://www.w3.org/2002/07/owl#"));
-    prefixes.AddNamespace("v440", new Uri("http://rdf.vegdata.no/V440/v440-owl#"));
-    prefixes.AddNamespace("v440bd", new Uri("http://rdf.vegdata.no/V440/v440-brudata-owl#"));
-
-    string uri = "uri";
-    string code = "code";
-    string name = "name";
-    var queryBuilder = QueryBuilder
-        .Select(new string[] { uri, code, name })
-        .Where(
-            (triplePatternBuilder) =>
-            {
-                triplePatternBuilder
-                    .Subject(uri)
-                    .PredicateUri("rdfs:subClassOf+")
-                    .Object(new Uri("http://rdf.vegdata.no/V440/v440-owl#Byggverkselement"));
-                triplePatternBuilder
-                    .Subject(uri)
-                    .PredicateUri("rdfs:label")
-                    .Object(name);
-                triplePatternBuilder
-                    .Subject(uri)
-                    .PredicateUri("v440:kode")
-                    .Object(code);
-            });
-    queryBuilder.Prefixes = prefixes;
-
-    var query = queryBuilder.BuildQuery().ToString();
-
-    SparqlResultSet results = endpoint.QueryWithResultSet(query);
-            
-    foreach (SparqlResult result in results)
-    {
-        Console.WriteLine($"URI: {result.Value(uri).ToString()} Code: {result.Value(code).ToString()} Label: {result.Value(name).ToString()}");
-    }
-}
-```
-
-Dette skal resultere i følgende query:
-```
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX v440: <http://rdf.vegdata.no/V440/v440-owl#>
-PREFIX v440bd: <http://rdf.vegdata.no/V440/v440-brudata-owl#>
-
-SELECT ?uri ?code ?name WHERE
-{ 
-  ?uri rdfs:subClassOf+ v440:Byggverkselement . 
-  ?uri rdfs:label ?name . 
-  ?uri v440:kode ?code . 
-}
-```
 ## Kode eksempel (Python)
 ### Introduksjon
 Det finnes også mange biblioteker for å jobbe med ontologier i Python. Eksempler er [RDFLib](https://rdflib.readthedocs.io/en/stable/) og [Owlready](https://pythonhosted.org/Owlready2/onto.html) som lar deg lage og jobbe med ontologier, samt egne biblioteker for å jobbe med sparql som eks. [SparqlWrapper](https://rdflib.github.io/sparqlwrapper/). Man kan også bruke kjente HTTP biblioteker slik som [Requests](https://requests.readthedocs.io/en/master/). 
 
 I følgende eksempler brukes sistnevnte. 
 
-### Lage en funksjon som søker v440 for et spesifikt konsept. 
-Den følgende koden er en funksjon som spør v440 endepunktet etter en spesifikk label. 
+### Lage en funksjon som søker v441 for et spesifikt konsept. 
+Den følgende koden er en funksjon som spør v441 endepunktet etter en spesifikk label. 
 
 ```Python 
-def get_v440_uris(label):
-    url = "http://rdfspatial.vegdata.no:7200/repositories/V440"
+def get_v441_uris(label):
+    url = "http://rdfspatial.vegdata.no:7200/repositories/V441"
     query ="""SELECT ?uri ?label
                 WHERE {
                 ?uri rdfs:label ?label .
@@ -260,41 +197,6 @@ def get_v440_uris(label):
                 }"""%label
     r = requests.get(url, params = {"Accept": "application/json", 'query': query})
     return r.json()["results"]["bindings"]
-```
-Kjører man denne med eks. "Underbygning" får man følgende resultat
-```Python
-get_v440_uris("Underbygning")
-
-[{'label': {'xml:lang': 'no', 'type': 'literal', 'value': 'Underbygning'},
-  'uri': {'type': 'uri',
-   'value': 'http://rdf.vegdata.no/v440-owl#Underbygning'}},
- {'label': {'xml:lang': 'no', 'type': 'literal', 'value': 'Underbygning'},
-  'uri': {'type': 'uri',
-   'value': 'http://rdf.vegdata.no/V440/v440-owl#Underbygning'}}]
-```
-Hvis man bruker denne og spør om "Søyle" får man ingenting tilbake. Modifiserer man den, får man langt flere svar.
-
-```Python
-def get_v440_uris(label):
-    url = "http://rdfspatial.vegdata.no:7200/repositories/V440"
-    query ="""SELECT ?uri ?label
-                WHERE {
-                ?uri rdfs:label ?label .
-                FILTER(STRSTARTS(?label,"%s"))
-                }"""%label
-    r = requests.get(url, params = {"Accept": "application/json", 'query': query})
-    return r.json()["results"]["bindings"]
-```
-Kjører og tester med "Søyle" som input
-```Python
-get_v440_uris("Søyle")
-
-[{'label': {'xml:lang': 'no', 'type': 'literal', 'value': 'Søyle/skive'},
-  'uri': {'type': 'uri',
-   'value': 'http://rdf.vegdata.no/v440-owl#Pilar_Soyle_skive'}},
- {'label': {'xml:lang': 'no', 'type': 'literal', 'value': 'Søyle/skive'},
-  'uri': {'type': 'uri',
-   'value': 'http://rdf.vegdata.no/V440/v440-owl#Pilar_Soyle_skive'}}]
 ```
 ## Länkning av andra ontologier
 
@@ -323,7 +225,7 @@ En reasoner kan baserat på ovanstående härleda följande.
 :obj_1 rdf:type ont2:AnotherClass .
 :obj_1 ont2:AnotherProperty "123" .
 ```
-Den programvara som för närvarande används som triple store för v440 har inbyggd reasoning. Denna aktiveras eller avaktiveras i program genom att man lägger till följande i sin SPARQL-fråga:
+Den programvara som för närvarande används som triple store för v441 har inbyggd reasoning. Denna aktiveras eller avaktiveras i program genom att man lägger till följande i sin SPARQL-fråga:
 
 ```SELECT ?x **FROM** **<http://www.ontotext.com/explicit>** WHERE... ```: returnerar de tripplar som fördefinierats i databasen (asserted triples)
 
