@@ -2,7 +2,7 @@ Struktur
 --------
 
 - **v441-owl.ttl** innehåller klasser, klasstaxonomi (rdfs:subClassOf) samt kodlistor med innehåll
-  - Namespace-uri : http://rdf.vegdata.no/V440/v441-owl
+  - Namespace-uri : http://rdf.vegdata.no/bridge/v441/v441-owl
   - Namespace-prefix : v441  
   - v441-owl.ttl importerar följande ontologier:
     - http://xmlns.com/foaf/spec/ (foaf)
