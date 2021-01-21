@@ -6,3 +6,5 @@ Målgruppen er de som skal jobbe med identifisering, tagging og eventuell maskin
 * URL: [https://unity.orbiton.no/](https://unity.orbiton.no/)
 * user: elin.dalen-rasmussen@vegvesen.no
 * pw: 7mYNf
+
+**Alle tilgjengeliggjorte bilder kan brukes til maskinlæring o.l., men av personvernhensyn skal ingen bilder hvor personer eller kjøretøyer kan identifiseres, brukes som eksempelbilder eller på annen måte offentliggjøres**
