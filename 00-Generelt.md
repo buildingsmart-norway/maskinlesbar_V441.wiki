@@ -7,6 +7,9 @@ Som en del av gjennomføringen av [openLAB : Interoperate], vil det bli gjennomf
 ## Generell informasjon - Møter<br>
 
 **Interoperate - Oppstartsmøte 20/1-21**<br>
+Link til opptak av møtet:<br>
+https://www.youtube.com/watch?v=wsQu7Q90mTc <br>
+
 Følgende oppgaver er forelått for deltakerne:
 * Linke V441-ontologien med V440-ontologien og benytte disse sammen med V440 klassifiserte bru-modeller på IFC-format for å simulere inspeksjon- og skadescenarier. En klassifisert bru-modell på IFC-format er tilgjengelig på 500_IFC-Modeller katalogen i GitHub. Modellen er i koordinatsystemet NTM11, NN2000
 
