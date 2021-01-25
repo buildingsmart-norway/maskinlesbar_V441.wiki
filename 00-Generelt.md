@@ -33,3 +33,6 @@ Følgende oppgaver er forelått for deltakerne:
 * Linke V440- og V441-ontologiene mot relevante NVDB-data som ulykker, ÅDT osv
 
 
+Link til opptak av møtet<br>
+Youtubevideo;<br>
+https://www.youtube.com/watch?v=wsQu7Q90mTc
