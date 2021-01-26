@@ -3,7 +3,7 @@ Nedladdning
 
 Nedladdning av ontologi kan göras genom att använda ontologins URI, dvs http://rdf.vegdata.no/bridge/v441/v441-owl med header *accept = text/turtle* (när andra format, t ex json-ld finns tillgängliga ska även motsvarande accept-headers fungera). Om man bara använder URI:n i en web-läsare eller använder *accept = text/html* fås en html-representation av ontologin. Ett kodexempel för nedladdning med C# visas nedan.
 
-NB! Midlertidig må følgende URI brukes: http://rdf.vegdata.no/bridge/v441/v441-owl/v441-owl.
+``NB! Midlertidig må følgende URI brukes: http://rdf.vegdata.no/bridge/v441/v441-owl/v441-owl.``
 
 ### Eksempel fra nedlastning i Protegé
 1) Last ned og installer [Protegé](https://protege.stanford.edu/)
