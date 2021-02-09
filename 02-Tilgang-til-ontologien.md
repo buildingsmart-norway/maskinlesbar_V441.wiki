@@ -1,9 +1,7 @@
 Nedladdning
 -----------
 
-Nedladdning av ontologi kan göras genom att använda ontologins URI, dvs http://rdf.vegdata.no/bridge/v441/v441-owl med header *accept = text/turtle* (när andra format, t ex json-ld finns tillgängliga ska även motsvarande accept-headers fungera). Om man bara använder URI:n i en web-läsare eller använder *accept = text/html* fås en html-representation av ontologin. Ett kodexempel för nedladdning med C# visas nedan.
-
-``NB! Midlertidig må følgende URI brukes: http://rdf.vegdata.no/bridge/v441/v441-owl/v441-owl.``
+Nedladdning av ontologi kan göras genom att använda ontologins URI, dvs http://rdf.vegdata.no/bridge/v441/core/v441-owl med header *accept = text/turtle* (när andra format, t ex json-ld finns tillgängliga ska även motsvarande accept-headers fungera). Om man bara använder URI:n i en web-läsare eller använder *accept = text/html* fås en html-representation av ontologin. Ett kodexempel för nedladdning med C# visas nedan.
 
 ### Eksempel fra nedlastning i Protegé
 1) Last ned og installer [Protegé](https://protege.stanford.edu/)
@@ -11,7 +9,7 @@ Nedladdning av ontologi kan göras genom att använda ontologins URI, dvs http:/
 
 ![protege1](https://github.com/buildingsmart-norway/maskinlesbar_V441/blob/master/700_bilder/Protege1.png)
 
-3) Lim inn "http://rdf.vegdata.no/bridge/v441/v441-owl.ttl" som URI i adressefeltet (**NB** hvis du ikke spesifiserer ```.ttl``` fil vil du få en feilmelding.)
+3) Lim inn "http://rdf.vegdata.no/bridge/v441/core/v441-owl" som URI i adressefeltet (**NB** hvis du ikke spesifiserer ```.ttl``` fil vil du få en feilmelding.)
 
 ![protege1](https://github.com/buildingsmart-norway/maskinlesbar_V441/blob/master/700_bilder/Protege3.png)
 
@@ -32,7 +30,7 @@ prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix onto: <http://www.ontotext.com/>
-prefix v441: <http://rdf.vegdata.no/bridge/v441/v441-owl#>
+prefix v441: <http://rdf.vegdata.no/bridge/v441/core/v441-owl#>
 select distinct ?uri ?name
 where
 {
@@ -47,7 +45,7 @@ prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix onto: <http://www.ontotext.com/>
-prefix v441: <http://rdf.vegdata.no/bridge/v441/v441-owl#>
+prefix v441: <http://rdf.vegdata.no/bridge/v441/core/v441-owl#>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 select distinct ?class ?name
 where
@@ -64,7 +62,7 @@ prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix onto: <http://www.ontotext.com/>
-prefix v441: <http://rdf.vegdata.no/bridge/v441/v441-owl#>
+prefix v441: <http://rdf.vegdata.no/bridge/v441/core/v441-owl#>
 select distinct ?class ?property ?type
 where
 {
@@ -81,7 +79,7 @@ prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix onto: <http://www.ontotext.com/>
-prefix v441: <http://rdf.vegdata.no/bridge/v441/v441-owl#>
+prefix v441: <http://rdf.vegdata.no/bridge/v441/core/v441-owl#>
 select distinct ?uri ?code ?name ?class
 where
 {
@@ -104,11 +102,11 @@ För C# finns ett antal bibliotek. Ett av dessa är dotNetRDF (https://github.co
             try
             {
                 //System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
-                var baseAddress = new Uri("http://rdf.vegdata.no/bridge/v441/v441-owl");
+                var baseAddress = new Uri("http://rdf.vegdata.no/bridge/v441/core/v441-owl");
                 using (HttpClient client = new HttpClient())
                 {
                     client.DefaultRequestHeaders.Add("accept", "text/turtle");
-                    HttpResponseMessage response = client.GetAsync("http://rdf.vegdata.no/bridge/v441/v441-owl").Result;
+                    HttpResponseMessage response = client.GetAsync("http://rdf.vegdata.no/bridge/v441/core/v441-owl").Result;
                     string result = response.Content.ReadAsStringAsync().Result;
                     TurtleParser ttlparser = new TurtleParser();
                     IGraph g = new Graph();
@@ -136,14 +134,14 @@ För C# finns ett antal bibliotek. Ett av dessa är dotNetRDF (https://github.co
                 //Define a remote endpoint
                 SparqlRemoteEndpoint endpoint = new SparqlRemoteEndpoint(new Uri("http://rdfspatial.vegdata.no:7200/repositories/V441"));
                 //Make a SELECT query against the Endpoint
-                SparqlResultSet results = endpoint.QueryWithResultSet("SELECT ?Class FROM <http://www.ontotext.com/explicit> WHERE {?Class rdfs:subClassOf <http://rdf.vegdata.no/bridge/v441/v441-owl#Inspeksjon_V441>}");
+                SparqlResultSet results = endpoint.QueryWithResultSet("SELECT ?Class FROM <http://www.ontotext.com/explicit> WHERE {?Class rdfs:subClassOf <http://rdf.vegdata.no/bridge/v441/core/v441-owl#Inspeksjon_V441>}");
                 Console.WriteLine("Subklasser till Inspeksjon_V441...");
                 foreach (SparqlResult result in results)
                 {
                     Console.WriteLine(result.Value("Class"));
                 }
                 Console.WriteLine("DESCRIBE v441:Skade...");
-                IGraph g = endpoint.QueryWithResultGraph("DESCRIBE <http://rdf.vegdata.no/bridge/v441/v441-owl#Skade>");
+                IGraph g = endpoint.QueryWithResultGraph("DESCRIBE <http://rdf.vegdata.no/bridge/v441/core/v441-owl#Skade>");
                 foreach (Triple t in g.Triples)
                 {
                     Console.WriteLine(t.ToString());
