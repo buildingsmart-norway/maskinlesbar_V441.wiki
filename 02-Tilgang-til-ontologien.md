@@ -16,7 +16,7 @@ Nedladdning av ontologi kan göras genom att använda ontologins URI, dvs http:/
 SPARQL endpoint
 ---------------
 
-Ett triple-store finns här: http://rdfspatial.vegdata.no:7200/. Denna ger läsåtkomst via ett web-gränssnitt. Om man ska komma åt motsvarande SPARQL endpoint från ett program så gäller att man kompletterar URI:n med "/repositories/v441" . Den fullständiga URI:n för denna SPARQL endpoint blir alltså http://rdfspatial.vegdata.no:7200/repositories/V441.
+Ett triple-store finns här: http://rdfspatial.vegdata.no:7200/. Denna ger läsåtkomst via ett web-gränssnitt. Om man ska komma åt motsvarande SPARQL endpoint från ett program så gäller att man kompletterar URI:n med "/repositories/v441" . Den fullständiga URI:n för denna SPARQL endpoint blir alltså http://rdfspatial.vegdata.no:7200/repositories/v441.
 
 SPARQL-protokollet körs över http och beskrivs bland annat här: https://www.w3.org/TR/sparql11-protocol/
 
@@ -189,7 +189,7 @@ Den følgende koden er en funksjon som spør v441 endepunktet etter en spesifikk
 
 ```Python 
 def get_v441_uris(label):
-    url = "http://rdfspatial.vegdata.no:7200/repositories/V441"
+    url = "http://rdfspatial.vegdata.no:7200/repositories/v441"
     query ="""SELECT ?uri ?label
                 WHERE {
                 ?uri rdfs:label ?label .
