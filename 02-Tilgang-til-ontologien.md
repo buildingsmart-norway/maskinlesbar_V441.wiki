@@ -9,7 +9,7 @@ Nedladdning av ontologi kan göras genom att använda ontologins URI, dvs http:/
 
 ![protege1](https://github.com/buildingsmart-norway/maskinlesbar_V441/blob/master/700_bilder/Protege1.png)
 
-3) Lim inn "http://rdf.vegdata.no/bridge/v441/core/v441-owl" som URI i adressefeltet (**NB** hvis du ikke spesifiserer ```.ttl``` fil vil du få en feilmelding.)
+3) Lim inn "http://rdf.vegdata.no/bridge/v441/core/v441-owl.ttl" som URI i adressefeltet (**NB** hvis du ikke spesifiserer ```.ttl``` fil vil du få en feilmelding.)
 
 ![protege1](https://github.com/buildingsmart-norway/maskinlesbar_V441/blob/master/700_bilder/Protege3.png)
 
