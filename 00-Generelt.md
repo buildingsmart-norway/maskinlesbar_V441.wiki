@@ -38,6 +38,6 @@ Følgende oppgaver er forelått for deltakerne:
 <br>
 <br>
 
-**Interoperate - Statusmøte 3/2-21**<br>
+**Interoperate - Arbeidsmøte 3/2-21**<br>
 Link til opptak av møtet:<br>
 https://www.youtube.com/watch?v=IxqJHUOSI6Y <br>
