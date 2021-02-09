@@ -132,7 +132,7 @@ För C# finns ett antal bibliotek. Ett av dessa är dotNetRDF (https://github.co
             try
             {
                 //Define a remote endpoint
-                SparqlRemoteEndpoint endpoint = new SparqlRemoteEndpoint(new Uri("http://rdfspatial.vegdata.no:7200/repositories/V441"));
+                SparqlRemoteEndpoint endpoint = new SparqlRemoteEndpoint(new Uri("http://rdfspatial.vegdata.no:7200/repositories/v441"));
                 //Make a SELECT query against the Endpoint
                 SparqlResultSet results = endpoint.QueryWithResultSet("SELECT ?Class FROM <http://www.ontotext.com/explicit> WHERE {?Class rdfs:subClassOf <http://rdf.vegdata.no/bridge/v441/core/v441-owl#Inspeksjon_V441>}");
                 Console.WriteLine("Subklasser till Inspeksjon_V441...");
