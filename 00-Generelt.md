@@ -35,7 +35,8 @@ Følgende oppgaver er forelått for deltakerne:
 
 * Linke V440- og V441-ontologiene mot relevante NVDB-data som ulykker, ÅDT osv
 
-
+<br>
+<br>
 
 **Interoperate - Statusmøte 3/2-21**<br>
 Link til opptak av møtet:<br>
