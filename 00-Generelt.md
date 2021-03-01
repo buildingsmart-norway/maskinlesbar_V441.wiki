@@ -47,3 +47,5 @@ https://www.youtube.com/watch?v=IxqJHUOSI6Y <br>
 
 **Interoperate - Avslutningssamling 17/2-21**<br>
 Presentasjonene er lagt ut på GitHub under maskinlesbar_V441/800_presentasjoner
+Link til opptak av møtet:<br>
+https://www.youtube.com/watch?v=cYDW2V3fmSg <br>
